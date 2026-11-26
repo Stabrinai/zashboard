@@ -5,6 +5,10 @@
   <img src="./readme/mobile.png" height="300">
 </p>
 
+This is a fork of [Zephyruso/zashboard](https://github.com/Zephyruso/zashboard) that restores **sing-box** support (native gRPC API and Clash-compatible API). Upstream removed that support in v3.23.0. The work lives on the `restore-sing-box` branch; `main` tracks upstream.
+
+The official image `ghcr.io/zephyruso/zashboard` does **not** include sing-box support. Use a [release build](https://github.com/Stabrinai/zashboard/releases) from this fork, or build this branch yourself.
+
 ## **Requirement**
 
 Browser support
@@ -14,19 +18,22 @@ Browser support
 - Safari 16.4 (released March 2023)
 - Not supported on iOS 16.4 jailbroken version.
 
-## **Online**
-
-You can access the online zashboard at the following link:
-
-- [Online zashboard](http://zashboard.7777717.xyz)
-
 ## **Download**
 
 You can download the zashboard files here:
 
-- [Releases](https://github.com/rainac1/zashboard/releases)
+- [Releases](https://github.com/Stabrinai/zashboard/releases)
 
 > All builds include sing-box native API support.
+
+Build from source:
+
+```
+pnpm i
+pnpm run build
+```
+
+The production files are written to `dist/`.
 
 ## Tips
 
@@ -86,12 +93,14 @@ For example, with this mihomo configuration on remote server `192.168.1.1`:
 
 ```yaml
 external-ui: ui
-external-ui-url: https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip
+external-ui-url: https://github.com/Stabrinai/zashboard/releases/latest/download/dist.zip
 external-controller: 0.0.0.0:9090
 secret: ''
 ```
 
 Opening `http://192.168.1.1:9090/ui` automatically connects to `http://192.168.1.1:9090` and saves the backend if the API probe succeeds. If mihomo requires authentication, pass its secret using `http://192.168.1.1:9090/ui?secret=your-secret`.
+
+For sing-box, prefer a [release zip](https://github.com/Stabrinai/zashboard/releases) as `external_ui_download_url`, or set `type=singbox` in the setup URL when using the native gRPC API.
 
 `http://127.0.0.1:9090` with an empty secret is probed at the same time as a fallback, and the same-origin backend takes priority. If a candidate rejects the secret, the form keeps that address so you only need to enter the secret. If no candidate responds, the form shows `http://127.0.0.1:9090` for manual configuration. Editing or submitting the form during detection cancels automatic connection.
 

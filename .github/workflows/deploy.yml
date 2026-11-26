@@ -3,14 +3,14 @@ name: Build and Release
 on:
   push:
     branches:
-      - singbox
+      - restore-sing-box
   # 允许在 Actions 页面点 "Run workflow" 手动发一次(不必空 push)。
   workflow_dispatch:
 
-# 同一分支的发布串行执行:两次 push 挨得近时,后一次要能看见前一次建好的 tag,
-# 才能算出正确的 -singbox.N。
+# Serial releases on this branch: a later push must see tags from the previous
+# run so it can compute the next -singbox.N.
 concurrency:
-  group: release-singbox
+  group: release-restore-sing-box
   cancel-in-progress: false
 
 permissions:
@@ -27,8 +27,8 @@ jobs:
           # 需要全部 tag 才能算出下一个 -singbox.N。
           fetch-depth: 0
 
-      # vX.Y.Z 取 singbox 分支里同步自上游的 package.json 版本;X.Y.Z 不变时
-      # -singbox.N 递增。
+      # vX.Y.Z comes from package.json (kept in sync with upstream); -singbox.N
+      # increments while that version stays the same.
       - name: Compute release tag
         id: version
         run: |
